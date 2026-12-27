@@ -1,0 +1,14 @@
+# eighth freeze, 26 Dec 2026: every trade is a real swap in the coin's HYPE pool; coins are small copies; routes are kept as code
+8fe36ca103c161126400ae148f39a13b67da6d19c74603a6cbab3ab30fa0be53 *src/Base.sol
+5753b40cbded47c7b134068247dae9c5f75f9bb139970cb54cf7763a2c93ae05 *src/BasketLocker.sol
+738d033149d7af56f50947ae4b40c87e7f12b25dfd2db05026e44d0b99158ec7 *src/Coin.sol
+690b34c0557c19ebcba99599dff23770945fd0633c9376b3301abfff53ef44fb *src/Door.sol
+68597fb69c56b666ad2a52cf7fd43f990138e6320a6a7f913be622e43faab7ac *src/Feeder.sol
+f64fcd537f83e7ce55725023074aaee3ec1e31503754893a423ed35b616a1592 *src/One.sol
+54ca7315c2defc07d5e390204b0481ca92b43484da5e45f4fd8c4030d884866b *src/PosyLauncher.sol
+eacb1d78f5a564bfa8404fa5ed75bb83ea2b56e2a2186a94ed4f244a730fdfc1 *src/Rules.sol
+346e292c346f152d8b97c9f53428e7b9eb3ec91dc2fba4b83402c54959c2b983 *src/Works.sol
+e8a45eb3d57f9427fc47bbb2543c1a6a5f394113b378123ac7ca9f113a7502b4 *src/lib/BitMath.sol
+9d3dbe6b742cb1ac30f57df89d879ade9649389de1165fc637114bd062d39fca *src/lib/CustomRevert.sol
+a9607255a6fd604d9c92f6b7416811c38b9d86e5dfdb0c345a494ebd35f7a4a3 *src/lib/FullMath.sol
+272d4f6d3ff9ae33596ebcdb84a71a3c2d4542ae8fb5c88ddf1aca8043f5d06b *src/lib/TickMath.sol

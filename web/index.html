@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Posy: launch a coin tied to anything</title>
+    <meta name="description" content="One coin, one market, against up to 12 tokens at once. When they rise, your coin rises with them. Built on Montra." />
+    <meta name="theme-color" content="#ffffff" />
+    <script>(function(){try{var v=localStorage.getItem("posy.mode"),h=new Date().getHours(),n=v==="night"||(v!=="day"&&(h<7||h>=19));document.documentElement.dataset.mode=n?"night":"day";document.documentElement.style.background=n?"#0b0b0c":"#ffffff";if(location.pathname==="/")document.head.insertAdjacentHTML("beforeend",["/world/sky-"+(n?"night":"day"),"/world/field-"+(n?"night":"day"),"/real/parrot"].map(function(x){return '<link rel="preload" href="'+x+'.webp" as="fetch" crossorigin>'}).join(""))}catch(e){}})()</script>
+    <meta property="og:title" content="Launch a coin tied to anything" />
+    <meta property="og:description" content="One coin, one market, against up to 12 tokens at once. When they rise, your coin rises with them." />
+    <meta property="og:image" content="%VITE_SITE%/share.jpg" />
+    <meta property="og:url" content="%VITE_SITE%/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:image" content="%VITE_SITE%/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/icons/tulip-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/icons/app-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This site needs JavaScript to read the chain.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+// The owner's page for the two contracts that let Montra's own factory launch against any composite. Only on the owner's computer, never in the site.
+import { useState } from "react"; import { createRoot } from "react-dom/client"; import { createWalletClient, custom, encodeDeployData, formatEther, getAddress, parseAbi, size, type Address, type Hex } from "viem";
+import "../styles.css"; import { Button } from "../ui/kit"; import { Provider, usePosy } from "../store"; import { COMPOSITES, FACTORY, lc, plain, PM, WHYPE } from "../chain/core"; import { elysium, fees, pub, wallets } from "../chain/wallet"; import { short } from "../ui/fmt"; import { LIMIT } from "./join"; import art from "./montra.json";
+type Done = { anyPair?: string; montraLaunch?: string }; const KEY = "posy.montra", began = (): Done => { try { return JSON.parse(localStorage.getItem(KEY) ?? "{}"); } catch { return {}; } };
+/** Montra's two settings as they were when the plug-in was tested. If they have moved, it must be looked at again first. */
+const BOOK = "0xc2085dbdff6b356ed3acde98348cf76b5f7a4cc3", LIST = "0x91756e3174d58482fbe59e1162573a69519c60eb";
+const F = parseAbi(["function terms() view returns (address)", "function quoteRegistry() view returns (address)"]), AP = parseAbi(["constructor(address book, address list, address factory, address composites, address pm, address wrapped)"]), ML = parseAbi(["constructor(address pm, address maker)"]);
+function Page() {
+  const { me, connect, right, toChain, hype, d } = usePosy(), [done, setDone] = useState<Done>(began), [stage, setStage] = useState<string | null>(null), [err, setErr] = useState<string | null>(null), [saved, setSaved] = useState<boolean | null>(null), all = !!done.anyPair && !!done.montraLaunch;
+  const keep = (x: Done) => { setDone(x); try { localStorage.setItem(KEY, JSON.stringify(x)); } catch { /* private window */ } };
+  async function go() {
+    if (!me || !d?.launcher) return; setErr(null); try {
+      if (!right) await toChain(); const w = createWalletClient({ chain: elysium, transport: custom(me.provider), account: me.address }), there = (a?: string) => (a ? pub.getCode({ address: a as Address }).then(Boolean) : Promise.resolve(false));
+      const make = async (data: Hex, n: string) => { if (size(data) > LIMIT - 512) throw new Error("too big for one transaction"); setStage(`${n}: checking`); const [g, price] = await Promise.all([pub.estimateGas({ account: me.address, data }), fees()]); setStage(`${n}: sign in your wallet`); const hash = await w.sendTransaction({ data, gas: (g * 6n) / 5n, ...price }); setStage(`${n}: landing on the chain`); const r = await pub.waitForTransactionReceipt({ hash, timeout: 180000 }); if (r.status !== "success" || !r.contractAddress) throw new Error("reverted on chain"); return getAddress(r.contractAddress); };
+      let x = { ...done }; const [book, list] = await Promise.all([pub.readContract({ address: FACTORY, abi: F, functionName: "terms" }), pub.readContract({ address: FACTORY, abi: F, functionName: "quoteRegistry" })]); if (lc(book) !== BOOK || lc(list) !== LIST) { setErr("Montra has changed its settings since this was tested. Tell Claude before going on."); return; }
+      if (!(await there(x.anyPair))) { x = { ...x, anyPair: await make(encodeDeployData({ abi: AP, bytecode: art.anyPair as Hex, args: [book, list, FACTORY, COMPOSITES, PM, WHYPE] }), "1 of 2") }; keep(x); }
+      if (!(await there(x.montraLaunch))) { x = { ...x, montraLaunch: await make(encodeDeployData({ abi: ML, bytecode: art.montraLaunch as Hex, args: [PM, d.launcher as Address] }), "2 of 2") }; keep(x); }
+      setSaved(d.fork ? false : await fetch("/__montra", { method: "POST", body: JSON.stringify(x) }).then((r) => r.ok, () => false));
+    } catch (e) { setErr(plain(e)); } finally { setStage(null); }
+  }
+  return <main className="wrap max-w-[720px]! py-16"><h1 className="text-[2.5rem]!">Put the Montra plug-in on the chain</h1><p className="soft mt-4">Two transactions: the plug-in Montra can switch on in its own factory, and the one-signature launcher that uses it. Neither has an owner or holds money. Until Montra switches the plug-in on, nothing changes for anybody.</p>
+    <section className="mt-10 grid gap-6">{me ? <p>Signing as <span className="num">{short(me.address)}</span>, which holds {hype == null ? "…" : Number(formatEther(hype)).toFixed(4)} HYPE</p> : <Button kind="main" onClick={() => { const w = wallets()[0]; w ? connect(w).catch((e) => setErr(plain(e))) : setErr("No wallet found in this browser."); }}>Connect wallet</Button>}
+      {(["anyPair", "montraLaunch"] as const).map((k) => done[k] && <div key={k}><p className="dim text-sm">{k === "anyPair" ? "The plug-in" : "The launcher"}</p><p className="num break-all">{done[k]}</p></div>)}
+      {err && <p className="err mt-0!" role="alert">{err}</p>}{all && saved !== null ? <p>Both are on the chain.{saved ? " The addresses are saved. Tell Claude it is done." : " Copy these two addresses to Claude."}</p> : <Button kind="main" size="big" disabled={!me || !d?.launcher || !!stage} onClick={go}>{stage ?? (done.anyPair ? "Go on" : "Put them on the chain")}</Button>}</section></main>;
+}
+createRoot(document.getElementById("root")!).render(<Provider><Page /></Provider>);

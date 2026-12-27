@@ -1,0 +1,6 @@
+import { NumberField } from "@base-ui/react/number-field"; import { Minus, Plus } from "./icons";
+/** An amount that can be typed, stepped with − and +, held down, or moved with the arrow keys (Shift for ten steps, Alt for a tenth). Base UI's number field in our clothes. */
+export function Amount({ id, value, onValue, step = 0.1, max = 1e6, dp = 6, bad, unit, label }: { id: string; value: number; onValue: (n: number) => void; step?: number; max?: number; dp?: number; bad?: boolean; unit?: string; label?: string }) {
+  return <NumberField.Root id={id} value={value} min={0} max={max} step={step} largeStep={step * 10} smallStep={step / 10} format={{ maximumFractionDigits: dp, useGrouping: false }} locale="en-US" onValueChange={(v) => onValue(v ?? 0)}><NumberField.Group className={`box amount ${bad ? "bad" : ""}`}>
+    <NumberField.Input className="num" inputMode="decimal" aria-label={label} aria-invalid={bad || undefined} autoComplete="off" />{unit && <span className="unit num">{unit}</span>}<NumberField.Decrement className="stepb" aria-label="Less"><Minus size={13} weight="bold" /></NumberField.Decrement><NumberField.Increment className="stepb" aria-label="More"><Plus size={13} weight="bold" /></NumberField.Increment></NumberField.Group></NumberField.Root>;
+}

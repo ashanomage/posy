@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+contracts/out/
+contracts/out-test/
+contracts/cache/
+contracts/cache-test/
+server/dist/
+
+# local runtime data and logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+server/kept/
+server/live/
+server/dev-images/
+server/posy.real.backup*.json
+
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+keeper.key
+
+# local chain copies and generated caches
+web/public/posy.fork.json
+web/public/montra.json
+.fork.json
+.montra.fork.json
+.fork-block*
+.guess.json
+.upstream*.json
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

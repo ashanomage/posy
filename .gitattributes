@@ -1,0 +1,7 @@
+# The deployed contract sources are frozen by SHA-256 in contracts/FROZEN*.sha256.
+# Keep their exact bytes so `sha256sum -c FROZEN.sha256` works on every platform.
+contracts/src/** -text
+
+# Shell scripts should keep LF on Windows checkouts too.
+*.sh text eol=lf
+*.sha256 text eol=lf

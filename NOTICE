@@ -1,0 +1,13 @@
+# Third-party assets and notices
+
+The MIT licence in [LICENSE](LICENSE) covers the source code of Posy. The following assets, marks and third-party works are not covered by it:
+
+- **Posy brand and media.** The Posy name, wordmark, tulip mark, banners, illustrations, interface artwork, film visuals, covers, screenshots and social cards are original project assets. They are provided in this repository for reference and promotion of Posy and may not be used to imply endorsement or to present a fork as the official Posy project.
+- **Montra, Elysium and token marks.** The Montra and Elysium names, logos, brand assets, composite and token names, token logos, token descriptions, public data and API belong to Montra and their respective owners.
+- **Flowers and artwork.** Flowers, ribbon, field and earth artwork were generated with Google Gemini in the project owner's browser, then cut out, measured and tinted for the project. Google's invisible provenance mark may still be present in generated images.
+- **Skies.** Poly Haven photographs (CC0): `kloofendal_48d_partly_cloudy` and `rogland_clear_night`.
+- **1637 tulip drawing.** Pieter Holsteyn II, Cleveland Museum of Art, object 2019.1 (CC0).
+- **Type.** Instrument Sans, SIL Open Font License 1.1, loaded via `@fontsource-variable/instrument-sans`. Forge Standard Library (vendored in `contracts/lib/forge-std`) is by contributors to Forge Standard Library under Apache-2.0 OR MIT; its licence files are included there.
+- **Charts and interface libraries.** TradingView Lightweight Charts (Apache-2.0); Base UI, cmdk, Phosphor Icons, Lenis, Motion, React, viem, Tailwind CSS, Vite and the other npm dependencies are used under their own licences through `package.json`.
+- **Films and source archives.** The launch and product films, covers, captions and their source archives are attached to the GitHub release. Visual sources are listed in each source archive and in [docs/BRAND.md](docs/BRAND.md).
+- **Third-party names and logos.** Token names and logos belong to their owners. Stock token names belong to the relevant issuers.

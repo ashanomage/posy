@@ -1,0 +1,17 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+!.env.production
+!.env.example
+*.local
+
+# local chain copies and build caches
+.fork.json
+.montra.fork.json
+.fork-block*
+.guess.json
+.upstream*.json
+public/posy.fork.json
+public/montra.json

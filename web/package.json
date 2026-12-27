@@ -1,0 +1,37 @@
+{
+  "name": "posy-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy-page": "vite --port 5211 --open /deploy.html"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@floating-ui/dom": "^1.8.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "lenis": "^1.3.32",
+    "lightweight-charts": "^5.4.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

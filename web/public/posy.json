@@ -1,0 +1,25 @@
+{
+ "launcher": "0xaE6f348120C347486DAed40e4E751b2b536414ae",
+ "locker": "0x3C4F8BE6AD24C2F6aE2eD76aBBe8B8C0D51F8A38",
+ "works": "0x6D9324A40Cf0c5345d3C22B8CA3Cf29f868A391b",
+ "book": "0x1573c20218F3222eEF9bEdD7c0ab26441FF87960",
+ "feeder": "0x193Fc6F58DE20d23B0263e0D5be71480347D0565",
+ "one": "0x8187869AA353b0B14a7502ca2d99d4A3174A6018",
+ "door": "0x0532d61d2C758512c64F03b61241C6E1cDe2E8cc",
+ "platform": "0x480bAfb838C10b203AEBdE7Bc981898e9A573e97",
+ "platformBps": 1000,
+ "fromBlock": 31944822,
+ "builder": null,
+ "api": "",
+ "master": "0x6d88594D23828e9CFcd704864a32C87704bc65F8",
+ "before": [
+  {
+   "one": "0xAEEcB8BB7945f7ce96D678e7Aba266e55dD4C1b2",
+   "door": "0xf8B17dB6A18670FFb1Bf974CB959729a6AFA2888",
+   "fromBlock": 31855070
+  }
+ ],
+ "admins": [
+  "0xb461ea72d3ae3e64d116b3a9c8a5dc9345fe16e3"
+ ]
+}

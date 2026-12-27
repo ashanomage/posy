@@ -1,0 +1,51 @@
+name: Posy checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Check documentation, media and addresses
+        run: node .github/check-docs.mjs
+      - run: npm ci --prefix server
+      - run: for file in server/*.mjs; do node --check "$file"; done
+      - run: npm ci --prefix web
+      - run: npm run build --prefix web
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v5
+      - run: sha256sum -c FROZEN.sha256 FROZEN-steward.sha256 FROZEN-montra.sha256
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - run: forge build src
+      - run: FOUNDRY_PROFILE=test forge build test
+      - name: Verify eight market flows on an Elysium fork
+        shell: bash
+        run: |
+          FOUNDRY_PROFILE=test forge test --match-contract '^OneTest$' \
+            --match-test '^test_one_(launch|mcap_follows_what_it_is_paired_with|buy_with_hype_buys_everything_inside|with_a_basket_that_exists|liquidity_stays|fees|shared_composite_independent_markets|platform_is_four_tenths_of_a_percent)\(' -vv | tee "$RUNNER_TEMP/results"
+          grep -F '8 passed; 0 failed; 0 skipped' "$RUNNER_TEMP/results"
+      - name: Verify mixed assets, nested baskets and Montra swap routing
+        shell: bash
+        run: |
+          FOUNDRY_PROFILE=test forge test --match-contract '^DoorTest$' \
+            --match-test '^test_(door_same_market_same_price|door_a_buy_and_sell_like_montras_swap|twelve_picks_with_two_composites|basket_made_only_of_baskets)\(' -vv | tee "$RUNNER_TEMP/routes"
+          grep -F '4 passed; 0 failed; 0 skipped' "$RUNNER_TEMP/routes"
