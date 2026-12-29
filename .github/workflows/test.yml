@@ -21,6 +21,7 @@ jobs:
         run: node .github/check-docs.mjs
       - run: npm ci --prefix server
       - run: for file in server/*.mjs; do node --check "$file"; done
+      - run: node --test server/club.test.mjs
       - run: npm ci --prefix web
       - run: npm run build --prefix web
   contracts:

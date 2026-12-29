@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { NAME } from "../brand/name"; import { LINKS } from "../brand/links"; import { Go, go, LinkButton, toast, Tok } from "./kit"; import { api, useApi, usePosy, type Token } from "../store"; import { SkySwitch } from "./Header"; import { short, usd } from "./fmt"; import { Copy, Github, Out, XLogo } from "./icons"; import { call, src, useFlowers } from "../art/flowers"; import { draftWith } from "../pages/draft";
 type Item = { t: string; to?: string; href?: string | null };
 const COLS: [string, Item[]][] = [
-  ["Posy", [{ t: "Explore", to: "/explore" }, { t: "Launch a coin", to: "/launch" }, { t: "Portfolio", to: "/me" }, { t: "Takeovers", to: "/takeovers" }]],
+  ["Posy", [{ t: "Explore", to: "/explore" }, { t: "Launch a coin", to: "/launch" }, { t: "$50K Club", to: "/club" }, { t: "Portfolio", to: "/me" }, { t: "Takeovers", to: "/takeovers" }]],
   ["Learn", [{ t: "How it works", to: "/how" }, { t: "Fees", to: "/how#fees" }, { t: "Risks", to: "/how#risks" }, { t: "Contracts", to: "/how#contracts" }, { t: "Docs", href: LINKS.docs }]],
   ["Montra", [{ t: "Montra", href: "https://montramarkets.xyz" }, { t: "Composites", href: "https://composites.montramarkets.xyz" }, { t: "Swap", href: "https://montramarkets.xyz/swap" }]],
   ["More", [{ t: "Support", href: LINKS.support }, { t: "Brand kit", href: LINKS.brandkit }, { t: "The flowers", to: "/how#credits" }]]];

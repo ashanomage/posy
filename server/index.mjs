@@ -1,6 +1,7 @@
 // Posy's index and API. It reads our own contracts, the coins' and baskets' pools and the splitters straight from the
 // chain, keeps them in one SQLite file, and answers the site. It holds no key and signs nothing (the keeper is apart).
 //   RPC=… CONFIG=…/posy.json PORT=8797 DB=posy.db node index.mjs
+import { createClub } from './club.mjs';
 import http from "http"; import fs from "fs"; import path from "path"; import { fileURLToPath } from "url"; import { DatabaseSync } from "node:sqlite";
 import { pad, createPublicClient, http as transport, parseEventLogs, keccak256, encodeAbiParameters, parseAbiParameters, getAddress, toEventSelector, numberToHex } from "viem";
 import * as C from "../web/src/chain/core.ts"; import { both, MAIN, SPARE } from "../web/src/chain/link.ts"; import { makeHouse } from "./house.mjs";
@@ -252,6 +253,7 @@ async function loop() {
       const head = Number(await pub.getBlockNumber({ cacheTime: 0 })); headNow = head; let from = +(Q.kv.get("next")?.v ?? cfg.fromBlock);
       if (EMPTY) { atNow = head; from = head + 1; } while (from <= head) { const to = Math.min(head, from + 4999); const written = step(from, to); await Promise.all([written, synced && streams.size ? ripple(from, to, written).catch(() => 0) : null]); Q.set.run("next", String(to + 1)); from = to + 1; atNow = to; }
       if (!synced) { synced = true; warm(); } note().catch(() => 0);
+      if (atNow === head) club.tick(head).catch(() => console.warn('Club tick unavailable'));
     } catch (e) { console.error(new Date().toISOString(), "index:", (e.shortMessage ?? e.message ?? "").slice(0, 200)); await sleep(3000); }
     await sleep(streams.size ? 350 : 2000); // somebody is watching: a trade shows about a second after it lands
   }
@@ -332,7 +334,10 @@ const cardsNow = memo(async () => Promise.all(Q.launches.all().map(card)), 4000)
 
 const house = makeHouse({ db, q, Q, C, cfg, pub, rd, memo, asset, borrowed, kept, lines: [MAIN, SPARE], cards: () => cardsNow(), rateNow: async (l) => (l.pool && !C.isNative(l.quote) ? (await mid(l.quote)).hype : 1), state: () => ({ synced, head: headNow, at: atNow, hypeUsd, watching: streams.size, montra: montraUp }), renew: (l) => { detailOf.renew(Q.byAddr.get(l.coin ?? l.basket, l.coin ?? l.basket)); cardsNow.renew(); } });
 Q.stakedOnly = q("select count(*) n from stk where coin=? and who not in (select who from bal where token=?)"); Q.stakedToo = q("select who,v from bal where token=? and who not in (select value from json_each(?)) union all select who,v from stk where coin=?");
+const club = createClub({ db, Q, market, weights, flagOf, blockTime: timeOf, usd: () => hypeUsd,
+  position: (coin) => rd(cfg.one, C.ONE_ABI, "markets", [coin]) });
 const routes = [
+  [/^\/api\/club$/, async () => club.board()],
   [/^\/api\/health$/, async () => ({ synced, head: headNow, at: atNow, launches: Q.launches.all().length })],
   [/^\/api\/stats$/, async () => { const c = await cardsNow(); const s = (f) => c.reduce((a, x) => a + (f(x) ?? 0), 0); return { launches: c.length, hypeUsd, house: house.shown(), vol24: s((x) => (x.coin?.vol24 ?? 0) + (x.basket?.vol24 ?? 0)), creators: s((x) => x.earned.creator + x.earned.poolHype * 0.9), holders: s((x) => x.earned.holders), burn: s((x) => x.earned.burn) }; }],
   [/^\/api\/launches$/, async (_, u) => { let c = [...(await cardsNow())]; const s = u.get("q")?.toLowerCase().trim(), by = u.get("creator"), sort = u.get("sort") ?? "new"; if (s) c = c.filter((x) => [x.coin?.name, x.coin?.symbol, x.basket?.name, x.basket?.symbol, x.coin?.address, x.basket?.address, ...(x.legs ?? []).filter((l) => !l.speck).map((l) => l.symbol)].join(" ").toLowerCase().includes(s)); if (by) { const mine = house.roles(lc(by)); c = c.filter((x) => x.creator === lc(by) || (x.coin && mine.has(x.coin.address))); } else if (!u.get("hidden")) c = c.filter((x) => !x.flag?.hidden); const v = { trading: (x) => (x.coin?.vol24 ?? 0) + (x.basket?.vol24 ?? 0), fed: (x) => x.earned.creator + x.earned.poolHype * 0.9, burned: (x) => x.coin?.burnedPct ?? 0 }[sort]; if (v) c.sort((a, b) => v(b) - v(a) || b.id - a.id); return { total: c.length, launches: c.slice(0, 120), hypeUsd }; }],
@@ -356,7 +361,7 @@ http.createServer(async (rq, rs) => {
   if (await house.handle(rq, rs, u)) return;
   if (rq.method !== "GET") { rs.writeHead(rq.method === "OPTIONS" ? 204 : 405); return rs.end(); }
   if (u.pathname === "/api/stream") { if (streams.size > 800) { rs.writeHead(503); return rs.end(); } rs.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", "x-accel-buffering": "no" }); rs.write("retry: 4000\n\n"); streams.add(rs); const p = setInterval(() => rs.write(": ping\n\n"), 15000); rq.on("close", () => { clearInterval(p); streams.delete(rs); }); return; }
-  for (const [re, f] of routes) { const m = re.exec(u.pathname); if (!m) continue; try { const r = await f(m, u.searchParams); rs.writeHead(200, { "content-type": "application/json", "cache-control": "public, max-age=2" }); return rs.end(JSON.stringify(r ?? { missing: true })); } catch (e) { console.error(u.pathname, (e.stack ?? e.message).slice(0, 400)); rs.writeHead(503, { "content-type": "application/json", "retry-after": "3" }); return rs.end(JSON.stringify({ error: "Busy, try again" })); } }
+  for (const [re, f] of routes) { const m = re.exec(u.pathname); if (!m) continue; try { const r = await f(m, u.searchParams); rs.writeHead(200, { "content-type": "application/json", "cache-control": u.pathname === "/api/club" ? "no-store" : "public, max-age=2" }); return rs.end(JSON.stringify(r ?? { missing: true })); } catch (e) { console.error(u.pathname, (e.stack ?? e.message).slice(0, 400)); rs.writeHead(503, { "content-type": "application/json", "retry-after": "3" }); return rs.end(JSON.stringify({ error: "Busy, try again" })); } }
   rs.writeHead(404); rs.end();
 }).listen(PORT, "127.0.0.1", () => console.log("posy api on", PORT, "launcher", cfg.launcher));
 loop();

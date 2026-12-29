@@ -1,0 +1,70 @@
+.club{max-width:1120px;padding-block:36px 85px;--berry:#a00930}
+.club-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:25px;color:#fff8ee;background:radial-gradient(ellipse at 17% 0%,#bc143f,transparent 62%),linear-gradient(155deg,#800c27,#320413 64%,#80122f)}
+.club-picture{position:absolute;inset:0 0 0 40%;z-index:-1;overflow:hidden;background:linear-gradient(95deg,#720728 1%,transparent 73%),url(/world/sky-day.webp) center 54%/cover;mask-image:linear-gradient(to right,transparent,#000 55%)}
+.club-picture img{position:absolute;width:35%;right:21%;top:10%;transform:rotate(-8deg);transform-origin:50% 28%;filter:drop-shadow(0 12px 14px #44062238)}
+.club-picture img:nth-child(2){width:22%;right:1%;top:33%;transform:rotate(13deg)}
+.club-picture img:nth-child(3){width:24%;right:47%;top:49%;transform:rotate(-18deg)}
+.club-lead{padding:34px clamp(24px,4vw,52px) 36px}
+.club-line,.club-heading span{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:550}
+.club-line i,.club-heading i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.club-line i{box-shadow:0 0 0 4px #fff2}
+.club-lead h1{margin:17px 0 13px;font-size:clamp(50px,7vw,85px)}
+.club-lead p{font-size:clamp(16px,1.55vw,20px);line-height:1.37;letter-spacing:-.019em;max-width:min(50%,435px);text-wrap:pretty}
+.club-lead .btn{margin-top:23px;color:#4c091d;background:#fff9f0;padding-inline:23px;border-radius:30px;font-weight:600}
+.club-lead .btn:hover{color:#4c091d;background:white}
+.club-heading{margin:35px 0 15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.club-heading h2{font-size:clamp(28px,3vw,39px);font-weight:580;letter-spacing:-.045em;line-height:1.2}
+.club-heading span,.club-clock,.occupied .club-prize{color:var(--up)}
+.club-table{display:grid;gap:10px;position:relative}
+.club-place{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center}
+.club-no{font-size:24px;letter-spacing:-.04em;color:var(--mute)}
+.club-row{min-width:0;display:grid;align-items:center;grid-template-columns:46px minmax(0,1.6fr) minmax(110px,1fr) minmax(130px,1fr) minmax(60px,.6fr);gap:18px;border-radius:19px;background:var(--bg);border:1px solid var(--line);padding:17px 27px;font-size:19px;line-height:1.26;letter-spacing:-.025em;font-weight:580;min-height:90px}
+.occupied{box-shadow:0 5px 14px #240c1510}
+.occupied:hover{border-color:var(--mute)}
+.club-place:first-child .occupied{box-shadow:inset 4px 0 var(--up),0 6px 18px #240c1514}
+.club-bud{border:1px dashed var(--line);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;background:var(--well);color:var(--mute)}
+.club-id{display:grid;min-width:0;font-size:21px}
+.club-id b{font-weight:610}
+.club-row small{display:block;color:var(--mute);font-size:14px;font-weight:480;letter-spacing:0;margin-top:2px}
+.club-empty{grid-column:3/5;font-size:16px;font-weight:460;color:var(--mute)}
+.club-prize{justify-self:end;font-size:25px;letter-spacing:-.04em;font-weight:600}
+.club-clock i{height:4px;background:var(--well2);border-radius:10px;display:block;max-width:150px;margin-top:5px}
+.club-clock i i{background:var(--up);transition:width 240ms linear}
+.club li:nth-child(n+1) .club-clock small{font-size:12px}
+.club-footnote,.club-rules p{font-size:15px;line-height:1.55;color:var(--mute);margin-top:11px}
+.club-footnote{margin-top:19px}
+.club-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid var(--line);margin-top:29px;padding-top:26px}
+.club h3{font-size:22px;letter-spacing:-.035em;font-weight:590}
+.club>h3{margin:22px 0 10px}
+.club-rules b{font-weight:580;color:var(--ink)}
+@media(max-width:760px){
+.club{padding-block:17px 38px}
+.club-place{grid-template-columns:32px minmax(0,1fr)}
+.club-no{font-size:18px}
+.club-row{grid-template-columns:36px minmax(0,1fr) auto;gap:8px 10px;padding:14px;min-height:78px;border-radius:15px}
+.club-row .tok,.club-bud{width:36px!important;height:36px!important}
+.club-id{font-size:17px}
+.club-prize{grid-area:1/3;font-size:20px}
+.club-empty{grid-column:2/4;font-size:13px}
+.club-bud{grid-row:1/3}
+.vacant{row-gap:0}
+.club-value,.club-clock{font-size:15px}
+.club-clock{text-align:right}
+.club-value{grid-column:1/3}
+.club-row small{font-size:12px}
+.club-heading{margin:25px 0 12px}
+.club-heading span{font-size:13px;text-align:right}
+.club-hero{border-radius:19px}
+.club-picture{inset:0 0 0 44%;background-position:center}
+.club-picture img:first-child{width:76%;right:-16%;top:8%}
+.club-picture img:nth-child(2){width:39%;right:7%;top:62%}
+.club-picture img:nth-child(3){display:none}
+.club-lead{padding:24px 20px}
+.club-lead h1{font-size:clamp(36px,9.55vw,58px)}
+.club-lead p{max-width:68%;font-size:15px}
+.club-line{font-size:13px}
+.club-rules{grid-template-columns:1fr;gap:21px}
+.club-rules p{margin-top:5px}
+.club-lead .btn{margin-top:18px}
+}
+@media(max-width:375px){.club-lead{padding-inline:15px}.club-picture{left:51%}.club-row{padding:11px}.club-no{font-size:16px}.club-place{grid-template-columns:26px minmax(0,1fr)}.club-lead p{font-size:14px;max-width:71%}.club-line{font-size:12px}}

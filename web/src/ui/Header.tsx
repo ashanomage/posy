@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { NAME } from "../brand/name"; import { Button, Go, go, Sheet, toast } from "./kit"; import { Compass, Flower, PlusCircle, Question } from "./icons"; import { short } from "./fmt"; import { usePosy } from "../store"; import { lc, plain } from "../chain/core"; import { setMode, useMode } from "../theme";
-export const NAV = [["/explore", "Explore", Compass], ["/launch", "Launch", PlusCircle], ["/me", "Portfolio", Flower], ["/how", "How it works", Question]] as const;
+import { NAME } from "../brand/name"; import { Button, Go, go, Sheet, toast } from "./kit"; import { FlagI, Compass, Flower, PlusCircle, Question } from "./icons"; import { short } from "./fmt"; import { usePosy } from "../store"; import { lc, plain } from "../chain/core"; import { setMode, useMode } from "../theme";
+export const NAV = [["/explore", "Explore", Compass], ["/launch", "Launch", PlusCircle], ["/club", "$50K Club", FlagI], ["/me", "Portfolio", Flower], ["/how", "How it works", Question]] as const;
 /** A small window onto the sky. Press it and the day ends, or begins, everywhere at once. */
 export function SkySwitch() { const m = useMode(); return <button type="button" className="sky-switch" role="switch" aria-checked={m === "night"} aria-label="Night look" title={m === "night" ? "Switch to day" : "Switch to night"} onClick={() => setMode(m === "night" ? "day" : "night")}><i className="stars" /><i className="glow" /><i className="sun" /><i className="moon" /></button>; }
 export function Header({ path }: { path: string }) {
